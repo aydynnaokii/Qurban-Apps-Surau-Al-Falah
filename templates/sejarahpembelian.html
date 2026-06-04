@@ -1,208 +1,77 @@
+{% extends 'base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="ms">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sejarah Pembayaran - Sistem Qurban</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+{% block title %}Sejarah Tempahan - Sistem Qurban{% endblock %}
 
-    html, body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: #fdfaf5;
-      color: #3e2f1c;
-      line-height: 1.6;
-      width: 100%;
-    }
+{% block content %}
+<div class="container-fluid px-4">
 
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .topbar {
-      background-color: #4b3621;
-      color: #fff;
-      font-size: 14px;
-      padding: 8px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      width: 100%;
-    }
-
-    .topbar a {
-      color: #fff;
-      margin-right: 15px;
-    }
-
-    .topbar a:hover {
-      text-decoration: underline;
-    }
-
-    .main-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 40px;
-      background-color: #fff8f0;
-      border-bottom: 2px solid #e6d5c3;
-    }
-
-    .header-left {
-      display: flex;
-      align-items: center;
-    }
-
-    .header-left .logo {
-      height: 60px;
-      margin-right: 10px;
-    }
-
-    .header-left .header-text h1 {
-      font-size: 20px;
-      margin-bottom: 3px;
-    }
-
-    .header-left .header-text p {
-      font-size: 14px;
-      color: #7b5e3d;
-    }
-
-    .main-nav {
-      display: flex;
-      justify-content: center;
-      background-color: #4b3621;
-    }
-
-    .main-nav a {
-      color: #fff;
-      padding: 14px 20px;
-      display: inline-block;
-      transition: 0.3s;
-    }
-
-    .main-nav a:hover {
-      background-color: #5a4330;
-    }
-
-    .container {
-      max-width: 1000px;
-      margin: 30px auto;
-      padding: 20px;
-    }
-
-    .section-title {
-      color: #4b3621;
-      margin-bottom: 20px;
-      font-size: 24px;
-      text-align: center;
-    }
-
-    .table-section {
-      background-color: #fffaf3;
-      border: 1px solid #e2d3c1;
-      border-radius: 10px;
-      padding: 25px;
-      box-shadow: 0 4px 10px rgba(150, 120, 90, 0.1);
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      table-layout: auto;
-    }
-
-    th, td {
-      border: 1px solid #e2d3c1;
-      padding: 16px;
-      text-align: center;
-      font-size: 15px;
-    }
-
-    th {
-      background-color: #f5e9da;
-    }
-
-    footer {
-      text-align: center;
-      padding: 20px;
-      background: #4b3621;
-      color: #fff;
-      margin-top: 30px;
-      width: 100%;
-    }
-  </style>
-</head>
-<body>
-
-  <div class="topbar">
-    <div class="topbar-left">
-      <a href="#">HUBUNGI KAMI</a>
-      <a href="#">DASAR PRIVASI</a>
-      <a href="#">SOALAN LAZIM</a>
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h4 class="fw-bold mb-0" style="color:var(--primary,#1a5c38);"><i class="fas fa-history me-2"></i>Sejarah Tempahan</h4>
+      <small class="text-muted">Rekod tempahan qurban anda</small>
     </div>
+    <a href="{% url 'donor_qurban' %}" class="btn btn-primary btn-sm">
+      <i class="fas fa-plus me-1"></i>Tempah Baru
+    </a>
   </div>
 
-  <header class="main-header">
-    <div class="header-left">
-      <img src="{% static 'images/logo1.jpg' %}" alt="Logo Surau" class="logo">
-      <div class="header-text">
-        <h1>Sistem Pengurusan Qurban</h1>
-        <p>Surau Al-Falah</p>
-      </div>
+  <div class="card">
+    <div class="card-header bg-primary text-white py-3 d-flex justify-content-between align-items-center">
+      <h6 class="mb-0 fw-bold"><i class="fas fa-list me-2"></i>Senarai Tempahan</h6>
+      <span class="badge bg-light text-dark">{{ bookings|length }} rekod</span>
     </div>
-  </header>
-
-  <nav class="main-nav">
-    <a href="{% url 'donor_home' %}">UTAMA</a>
-  </nav>
-
-  <div class="container">
-    <div class="table-section">
-      <h2 class="section-title">Sejarah Pembayaran Qurban Anda</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Nama Penuh</th>
-            <th>Jumlah Bayaran (RM)</th>
-            <th>Status Pembayaran</th>
-          </tr>
-        </thead>
-        <tbody>
-          {% for booking in bookings %}
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead>
             <tr>
-              <td>{{ booking.donor.name }}</td>
-              <td>{{ booking.amount_paid }}</td>
-              <td>
+              <th>#</th>
+              <th>Jenis Qurban</th>
+              <th>Kuantiti</th>
+              <th>Jumlah Bayaran</th>
+              <th>Tarikh Tempahan</th>
+              <th class="text-center">Status Pembayaran</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for booking in bookings %}
+            <tr>
+              <td class="text-muted">{{ forloop.counter }}</td>
+              <td class="fw-semibold">{{ booking.slot.get_animal_type_display }}</td>
+              <td>{{ booking.quantity }}</td>
+              <td class="fw-semibold">RM {{ booking.amount_paid }}</td>
+              <td>{{ booking.created_at|date:"d M Y, h:i A" }}</td>
+              <td class="text-center">
                 {% if booking.is_verified %}
-                  <span style="color: green; font-weight: bold;">Selesai</span>
+                  <span class="badge-verified"><i class="fas fa-check-circle me-1"></i>Disahkan</span>
                 {% elif booking.is_rejected %}
-                  <span style="color: red; font-weight: bold;">Ditolak</span>
+                  <span class="badge-rejected"><i class="fas fa-times-circle me-1"></i>Ditolak</span>
                 {% else %}
-                  <span style="color: orange; font-weight: bold;">Menunggu</span>
+                  <span class="badge-pending"><i class="fas fa-clock me-1"></i>Menunggu Pengesahan</span>
                 {% endif %}
               </td>
             </tr>
-          {% empty %}
+            {% empty %}
             <tr>
-              <td colspan="3">Tiada rekod pembayaran.</td>
+              <td colspan="6" class="text-center text-muted py-5">
+                <i class="fas fa-inbox fa-3x mb-3 d-block opacity-25"></i>
+                <strong>Tiada rekod tempahan.</strong><br>
+                <a href="{% url 'donor_qurban' %}" class="btn btn-primary btn-sm mt-2">Buat Tempahan Sekarang</a>
+              </td>
             </tr>
-          {% endfor %}
-        </tbody>
-      </table>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
     </div>
+
+    {% if bookings %}
+    <div class="card-footer bg-white text-muted small py-3">
+      <i class="fas fa-info-circle me-1"></i>
+      Pembayaran yang ditolak perlu dibuat semula. Hubungi AJK untuk keterangan lanjut.
+    </div>
+    {% endif %}
   </div>
 
-  <footer>
-    <p>&copy; 2025 Surau Al-Falah. Semua Hak Terpelihara.</p>
-  </footer>
-
-</body>
-</html>
+</div>
+{% endblock %}

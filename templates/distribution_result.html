@@ -1,93 +1,72 @@
-{% load static %}
+{% extends 'base.html' %}
+{% block title %}Hasil Pengagihan Daging{% endblock %}
 
-<!DOCTYPE html>
-<html lang="ms">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hasil Pengagihan Daging</title>
-  <style>
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: #fdfaf5;
-      color: #3e2f1c;
-      margin: 0;
-      padding: 0;
-    }
+{% block content %}
+<div class="container" style="max-width:560px;">
 
-    .container {
-      max-width: 800px;
-      margin: 50px auto;
-      background: #fffaf3;
-      padding: 30px;
-      border-radius: 10px;
-      border: 1px solid #e2d3c1;
-      box-shadow: 0 2px 5px rgba(150,120,90,0.1);
-    }
-
-    h2 {
-      font-size: 26px;
-      margin-bottom: 25px;
-      color: #4b3621;
-      border-bottom: 3px solid #e6d5c3;
-      padding-bottom: 6px;
-    }
-
-    p {
-      font-size: 17px;
-      margin-bottom: 20px;
-    }
-
-    ul {
-      list-style: none;
-      padding-left: 0;
-    }
-
-    li {
-      font-size: 16px;
-      margin-bottom: 10px;
-      background: #fdf3e6;
-      padding: 10px 15px;
-      border-radius: 6px;
-      border: 1px solid #e2d3c1;
-    }
-
-    li strong {
-      color: #3e2f1c;
-    }
-
-    .back-link {
-      display: inline-block;
-      margin-top: 30px;
-      text-decoration: none;
-      color: #4b3621;
-      font-weight: 600;
-      padding: 10px 20px;
-      border: 2px solid #4b3621;
-      border-radius: 7px;
-      transition: background-color 0.3s ease, color 0.3s ease;
-    }
-
-    .back-link:hover {
-      background-color: #4b3621;
-      color: #fff;
-    }
-  </style>
-</head>
-<body>
-
-  <div class="container">
-    <h2>Hasil Pengagihan Daging untuk {{ booking.donor.name }}</h2>
-
-    <p><strong>Jumlah Berat:</strong> {{ total_weight }} kg</p>
-    <ul>
-      <li><strong>Bahagian Asnaf (Fakir/Miskin):</strong> {{ poor_share }} kg</li>
-      <li><strong>Bahagian Peserta:</strong> {{ participant_share }} kg</li>
-      <li><strong>Bahagian AJK:</strong> {{ committee_share }} kg</li>
-    </ul>
-
-    <a href="{% url 'ajk_home' %}" class="back-link">← Kembali ke Homepage AJK</a>
+  <div class="d-flex align-items-center mb-4">
+    <a href="{% url 'ajk_home' %}" class="btn btn-outline-secondary btn-sm me-3"><i class="fas fa-arrow-left"></i></a>
+    <div>
+      <h4 class="fw-bold mb-0" style="color:var(--primary,#1a5c38);">Hasil Pengagihan Daging</h4>
+      <small class="text-muted">Donor: <strong>{{ booking.donor.name }}</strong></small>
+    </div>
   </div>
 
-</body>
-</html>
+  <div class="card mb-4">
+    <div class="card-header bg-primary text-white py-3">
+      <h6 class="mb-0 fw-bold"><i class="fas fa-check-circle me-2"></i>Ringkasan Pengagihan</h6>
+    </div>
+    <div class="card-body">
+      <div class="text-center mb-4 p-3 rounded-3" style="background:#f8f9fa;">
+        <div class="text-muted small fw-semibold text-uppercase mb-1">Jumlah Berat Keseluruhan</div>
+        <div style="font-size:2.5rem; font-weight:800; color:var(--primary,#1a5c38);">{{ total_weight }} kg</div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="card text-center" style="border-left:4px solid #dc3545;">
+            <div class="card-body py-3">
+              <i class="fas fa-hands-helping text-danger fa-lg mb-2"></i>
+              <div class="fw-bold small text-uppercase text-muted mb-1">Fakir / Miskin</div>
+              <div class="fw-bold fs-4" style="color:#dc3545;">{{ poor_share }} kg</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card text-center" style="border-left:4px solid var(--primary,#1a5c38);">
+            <div class="card-body py-3">
+              <i class="fas fa-user fa-lg mb-2" style="color:var(--primary,#1a5c38);"></i>
+              <div class="fw-bold small text-uppercase text-muted mb-1">Peserta</div>
+              <div class="fw-bold fs-4" style="color:var(--primary,#1a5c38);">{{ participant_share }} kg</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card text-center" style="border-left:4px solid var(--gold,#c9a227);">
+            <div class="card-body py-3">
+              <i class="fas fa-users fa-lg mb-2" style="color:var(--gold,#c9a227);"></i>
+              <div class="fw-bold small text-uppercase text-muted mb-1">AJK</div>
+              <div class="fw-bold fs-4" style="color:var(--gold,#c9a227);">{{ committee_share }} kg</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert alert-success mt-3 mb-0">
+        <i class="fas fa-check-circle me-2"></i>
+        Pengagihan telah berjaya dikira dan disimpan.
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex gap-2">
+    <a href="{% url 'distribute_meat' booking.id %}" class="btn btn-outline-primary flex-fill">
+      <i class="fas fa-redo me-1"></i>Kira Semula
+    </a>
+    <a href="{% url 'ajk_home' %}" class="btn btn-primary flex-fill">
+      <i class="fas fa-home me-1"></i>Kembali Dashboard
+    </a>
+  </div>
+
+</div>
+{% endblock %}

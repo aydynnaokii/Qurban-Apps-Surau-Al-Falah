@@ -1,307 +1,142 @@
+{% extends 'base.html' %}
 {% load static %}
+{% block title %}Dashboard Donor - Sistem Qurban{% endblock %}
 
-<!DOCTYPE html>
-<html lang="ms">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sistem Pengurusan Qurban - Surau Al-Falah</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body { width: 100%; }
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: #fdfaf5;
-      color: #3e2f1c;
-      line-height: 1.6;
-    }
-    a { text-decoration: none; color: inherit; }
-    .topbar {
-      background-color: #4b3621;
-      color: #fff;
-      font-size: 14px;
-      padding: 8px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      width: 100%;
-    }
-    .topbar a {
-      color: #fff;
-      margin-right: 15px;
-    }
-    .topbar a:hover { text-decoration: underline; }
-    .main-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 40px;
-      background-color: #fff8f0;
-      border-bottom: 2px solid #e6d5c3;
-      width: 100%;
-    }
-    .header-left {
-      display: flex;
-      align-items: center;
-    }
-    .header-left .logo {
-      height: 60px;
-      margin-right: 10px;
-    }
-    .header-left .header-text h1 {
-      font-size: 20px;
-      margin-bottom: 3px;
-    }
-    .header-left .header-text p {
-      font-size: 14px;
-      color: #7b5e3d;
-    }
-    .main-nav {
-      display: flex;
-      justify-content: center;
-      background-color: #4b3621;
-      width: 100%;
-    }
-    .main-nav a {
-      color: #fff;
-      padding: 14px 20px;
-      display: inline-block;
-      transition: 0.3s;
-    }
-    .main-nav a:hover {
-      background-color: #5a4330;
-    }
-    .header-banner img {
-      width: 100%;
-      height: auto;
-      display: block;
-      max-height: 400px;
-      object-fit: cover;
-    }
-    .container {
-      width: 100%;
-      padding: 20px 40px;
-    }
-    .section-title {
-      margin-top: 30px;
-      color: #4b3621;
-      font-size: 22px;
-    }
-    .features {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
-      margin-top: 20px;
-    }
-    .feature {
-      background: #fffaf3;
-      padding: 20px;
-      border: 1px solid #e2d3c1;
-      border-radius: 10px;
-      box-shadow: 0 2px 5px rgba(150, 120, 90, 0.1);
-      text-align: center;
-    }
-    .feature h3 {
-      color: #3e2f1c;
-      margin-bottom: 10px;
-    }
-    .package-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
-      margin-top: 20px;
-    }
-    .package {
-      background: #fffaf3;
-      border: 1px solid #e2d3c1;
-      padding: 15px;
-      border-radius: 10px;
-      text-align: center;
-      box-shadow: 0 2px 5px rgba(150, 120, 90, 0.1);
-    }
-    .package img {
-      width: 100%;
-      height: auto;
-      max-height: 180px; /* Reduced height */
-      object-fit: contain; /* Ensures full image fits without cropping */
-      border-radius: 8px;
-      margin-bottom: 10px;
-      background-color: #f9f5ef; /* Optional: background behind transparent images */
-    }
+{% block content %}
+<div class="container-fluid px-4">
 
-    .package h3 {
-      color: #3e2f1c;
-      margin-bottom: 8px;
-    }
-    .package p {
-      font-size: 16px;
-      font-weight: bold;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: center;
-    }
-    table th, table td {
-      padding: 12px;
-      border: 1px solid #e2d3c1;
-    }
-    table thead {
-      background-color: #f5e9da;
-    }
-    .slot-section {
-      background: #fffaf3;
-      padding: 20px;
-      border: 1px solid #e2d3c1;
-      border-radius: 10px;
-      box-shadow: 0 2px 5px rgba(150,120,90,0.1);
-      margin-top: 30px;
-    }
-    footer {
-      text-align: center;
-      padding: 20px;
-      background: #4b3621;
-      color: #fff;
-      margin-top: 30px;
-      width: 100%;
-    }
-    .button {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 10px 15px;
-      gap: 15px;
-      background-color: #3e2f1c;
-      outline: 3px #3e2f1c solid;
-      outline-offset: -3px;
-      border-radius: 5px;
-      border: none;
-      cursor: pointer;
-      transition: 400ms;
-    }
-    .button .text {
-      color: white;
-      font-weight: 700;
-      font-size: 1em;
-      transition: 400ms;
-    }
-    .button:hover {
-      background-color: transparent;
-    }
-    .button:hover .text {
-      color: #3e2f1c;
-    }
-    .header-right {
-      display: flex;
-      gap: 10px;
-    }
-  </style>
-</head>
-<body>
-
-  <div class="topbar">
-    <div class="topbar-left">
-      <a href="#">HUBUNGI KAMI</a>
-      <a href="#">DASAR PRIVASI</a>
-      <a href="#">SOALAN LAZIM</a>
-    </div>
-  </div>
-
-  <header class="main-header">
-    <div class="header-left">
-      <img src="{% static 'images/logo1.jpg' %}" alt="Logo Surau" class="logo">
-      <div class="header-text">
-        <h1>Sistem Pengurusan Qurban</h1>
-        <p>Surau Al-Falah</p>
-      </div>
-    </div>
-    <div class="header-right">
-      <a href="{% url 'donor_qurban' %}" class="button">
-        <span class="text">DAFTAR QURBAN</span>
-      </a>
-      <a href="{% url 'home' %}" class="button">
-        <span class="text">LOG KELUAR</span>
-      </a>
-    </div>
-  </header>
-
-  <nav class="main-nav">
-    <a href="{% url 'sejarah_pembelian' %}">SEJARAH PEMBELIAN</a>
-  </nav>
-
-  <div class="header-banner">
-    <img src="{% static 'images/header1.jpg' %}" alt="Header Banner">
-  </div>
-
-  <div class="container">
-
-    <h2 class="section-title">Slot Qurban Terkini (2025)</h2>
-    <div class="slot-section">
-      <table>
-        <thead>
-          <tr>
-            <th>Jenis Haiwan</th>
-            <th>Jumlah Keseluruhan</th>
-            <th>Telah Diisi</th>
-            <th>Baki Slot</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Lembu (Bahagian)</td>
-            <td>{{ lembu.total_slots }}</td>
-            <td>{{ lembu.filled_slots }}</td>
-            <td>{{ lembu_available }}</td>
-          </tr>
-          <tr>
-            <td>Kambing (Seekor)</td>
-            <td>{{ kambing.total_slots }}</td>
-            <td>{{ kambing.filled_slots }}</td>
-            <td>{{ kambing_available }}</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h2 class="section-title">Ciri-ciri Utama</h2>
-    <div class="features">
-      <div class="feature">
-        <h3>Penyembelihan mengikut hukum syarak</h3>
-        <p>Qurban dilaksanakan mengikut hukum syarak dan dikendalikan oleh penyembelih yang bertauliah.</p>
-      </div>
-      <div class="feature">
-        <h3>Perlaksanaan di lokasi terpilih</h3>
-        <p>Program Qurban dijalankan di lokasi-lokasi yang memerlukan bantuan seperti dalam dan luar negara.</p>
-      </div>
-      <div class="feature">
-        <h3>Sijil penyertaan digital</h3>
-        <p>Peserta akan menerima sijil penyertaan digital yang boleh dimuat turun selepas ibadah selesai.</p>
-      </div>
-      <div class="feature">
-        <h3>Rakaman penyembelihan</h3>
-        <p>Rakaman video akan disediakan kepada peserta jika tersedia.</p>
+  <div class="row g-4 mb-4">
+    <!-- Welcome Banner -->
+    <div class="col-12">
+      <div class="card" style="background:linear-gradient(135deg, var(--primary,#1a5c38), #2d7a52); color:white; border-radius:16px;">
+        <div class="card-body py-4 px-4 d-flex justify-content-between align-items-center flex-wrap gap-3">
+          <div>
+            <h5 class="fw-bold mb-1">Selamat Datang, {{ request.user.name }}!</h5>
+            <p class="mb-0 opacity-75">Program Qurban 2025 &mdash; Surau Al-Falah</p>
+          </div>
+          <a href="{% url 'donor_qurban' %}" class="btn btn-warning fw-semibold px-4">
+            <i class="fas fa-plus me-2"></i>Tempah Qurban
+          </a>
+        </div>
       </div>
     </div>
 
-  <h2 class="section-title">Pakej Qurban 2025</h2>
-<div class="package-list">
-  <div class="package">
-    <img src="{% static 'images/pakej2.jpg' %}" alt="Pakej 2">
-    <h3>Kambing</h3>
-    <p>RM 850 / seekor</p>
-  </div>
-  <div class="package">
-    <img src="{% static 'images/pakej3.jpg' %}" alt="Pakej 3">
-    <h3>Lembu</h3>
-    <p>RM 850/ bahagian</p>
+    <!-- Slot Availability -->
+    <div class="col-md-6">
+      <div class="card h-100">
+        <div class="card-header bg-primary text-white py-3">
+          <h6 class="mb-0 fw-bold"><i class="fas fa-calendar-check me-2"></i>Slot Qurban 2025</h6>
+        </div>
+        <div class="card-body">
+          <div class="mb-4 p-3 rounded-3" style="background:#f8f9fa;">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <strong><i class="fas fa-cow text-success me-2"></i>Lembu (Bahagian)</strong>
+              <span class="badge-{% if lembu_available > 0 %}verified{% else %}rejected{% endif %}">{{ lembu_available }} baki</span>
+            </div>
+            {% if lembu %}
+            <div class="progress mb-2" style="height:8px;">
+              <div class="progress-bar bg-success" style="width:{% if lembu.total_slots > 0 %}{% widthratio lembu.filled_slots lembu.total_slots 100 %}{% else %}0{% endif %}%"></div>
+            </div>
+            <small class="text-muted">{{ lembu.filled_slots }}/{{ lembu.total_slots }} &bull; RM{{ lembu.price_per_slot }}/bahagian</small>
+            {% endif %}
+          </div>
+          <div class="p-3 rounded-3" style="background:#f8f9fa;">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <strong><i class="fas fa-horse text-warning me-2"></i>Kambing (Seekor)</strong>
+              <span class="badge-{% if kambing_available > 0 %}verified{% else %}rejected{% endif %}">{{ kambing_available }} baki</span>
+            </div>
+            {% if kambing %}
+            <div class="progress mb-2" style="height:8px;">
+              <div class="progress-bar bg-warning" style="width:{% if kambing.total_slots > 0 %}{% widthratio kambing.filled_slots kambing.total_slots 100 %}{% else %}0{% endif %}%"></div>
+            </div>
+            <small class="text-muted">{{ kambing.filled_slots }}/{{ kambing.total_slots }} &bull; RM{{ kambing.price_per_slot }}/ekor</small>
+            {% endif %}
+          </div>
+        </div>
+        <div class="card-footer bg-white border-0 pb-3">
+          <a href="{% url 'donor_qurban' %}" class="btn btn-primary w-100">
+            <i class="fas fa-bookmark me-2"></i>Buat Tempahan Sekarang
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Bookings -->
+    <div class="col-md-6">
+      <div class="card h-100">
+        <div class="card-header bg-primary text-white py-3 d-flex justify-content-between">
+          <h6 class="mb-0 fw-bold"><i class="fas fa-history me-2"></i>Tempahan Terkini</h6>
+          <a href="{% url 'sejarah_pembelian' %}" class="text-white-50 small">Lihat semua &rarr;</a>
+        </div>
+        <div class="card-body p-0">
+          {% if recent_bookings %}
+          <div class="list-group list-group-flush">
+            {% for booking in recent_bookings %}
+            <div class="list-group-item py-3">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <div class="fw-semibold">{{ booking.slot.get_animal_type_display }} x{{ booking.quantity }}</div>
+                  <small class="text-muted">{{ booking.created_at|date:"d M Y" }} &bull; RM{{ booking.amount_paid }}</small>
+                </div>
+                {% if booking.is_verified %}
+                  <span class="badge-verified"><i class="fas fa-check me-1"></i>Disahkan</span>
+                {% elif booking.is_rejected %}
+                  <span class="badge-rejected"><i class="fas fa-times me-1"></i>Ditolak</span>
+                {% else %}
+                  <span class="badge-pending"><i class="fas fa-clock me-1"></i>Menunggu</span>
+                {% endif %}
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="text-center py-5 text-muted">
+            <i class="fas fa-inbox fa-3x mb-3 d-block opacity-25"></i>
+            <p>Tiada tempahan lagi.</p>
+            <a href="{% url 'donor_qurban' %}" class="btn btn-primary btn-sm">Buat Tempahan</a>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header bg-primary text-white py-3">
+          <h6 class="mb-0 fw-bold"><i class="fas fa-star me-2"></i>Ciri-ciri Program Qurban</h6>
+        </div>
+        <div class="card-body">
+          <div class="row g-3">
+            <div class="col-sm-6 col-lg-3">
+              <div class="d-flex align-items-start gap-3">
+                <div class="p-2 rounded-3 text-white flex-shrink-0" style="background:var(--primary,#1a5c38);"><i class="fas fa-moon"></i></div>
+                <div><strong class="d-block">Mengikut Syarak</strong><small class="text-muted">Dikendalikan penyembelih bertauliah</small></div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+              <div class="d-flex align-items-start gap-3">
+                <div class="p-2 rounded-3 text-white flex-shrink-0" style="background:var(--primary,#1a5c38);"><i class="fas fa-map-marker-alt"></i></div>
+                <div><strong class="d-block">Lokasi Terpilih</strong><small class="text-muted">Dalam dan luar negara</small></div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+              <div class="d-flex align-items-start gap-3">
+                <div class="p-2 rounded-3 text-white flex-shrink-0" style="background:var(--primary,#1a5c38);"><i class="fas fa-certificate"></i></div>
+                <div><strong class="d-block">Sijil Digital</strong><small class="text-muted">Boleh dimuat turun</small></div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-lg-3">
+              <div class="d-flex align-items-start gap-3">
+                <div class="p-2 rounded-3 text-white flex-shrink-0" style="background:var(--primary,#1a5c38);"><i class="fas fa-video"></i></div>
+                <div><strong class="d-block">Rakaman Video</strong><small class="text-muted">Bukti pelaksanaan</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 </div>
-
-  </div>
-
-  <footer>
-    <p>&copy; 2025 Surau Al-Falah. Semua Hak Terpelihara.</p>
-  </footer>
-
-</body>
-</html>
+{% endblock %}

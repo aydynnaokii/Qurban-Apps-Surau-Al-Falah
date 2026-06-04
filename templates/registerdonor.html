@@ -1,242 +1,19 @@
+{% extends 'base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="ms">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Daftar Akaun - Sistem Qurban</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+{% block title %}Daftar Akaun - Sistem Qurban{% endblock %}
 
-    html, body {
-      width: 100%;
-      height: 100%;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: #fdfaf5;
-      color: #3e2f1c;
-      line-height: 1.6;
-      display: flex;
-      flex-direction: column;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .topbar {
-      background-color: #4b3621;
-      color: #fff;
-      font-size: 14px;
-      padding: 8px 20px;
-      display: flex;
-      justify-content: flex-start;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .topbar a {
-      color: #fff;
-    }
-
-    .topbar a:hover {
-      text-decoration: underline;
-    }
-
-    .main-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 40px;
-      background-color: #fff8f0;
-      border-bottom: 2px solid #e6d5c3;
-    }
-
-    .header-left {
-      display: flex;
-      align-items: center;
-    }
-
-    .header-left .logo {
-      height: 60px;
-      margin-right: 10px;
-      border-radius: 5px;
-      box-shadow: 0 2px 5px rgba(150,120,90,0.15);
-    }
-
-    .header-left .header-text h1 {
-      font-size: 20px;
-      margin-bottom: 3px;
-    }
-
-    .header-left .header-text p {
-      font-size: 14px;
-      color: #7b5e3d;
-    }
-
-    .main-nav {
-      display: flex;
-      justify-content: center;
-      background-color: #4b3621;
-    }
-
-    .main-nav a {
-      color: #fff;
-      padding: 14px 20px;
-      display: inline-block;
-      transition: 0.3s;
-    }
-
-    .main-nav a:hover {
-      background-color: #5a4330;
-    }
-
-    .form-container {
-      max-width: 500px;
-      margin: 40px auto;
-      background-color: #fffaf3;
-      border: 1px solid #e2d3c1;
-      padding: 30px;
-      border-radius: 10px;
-      box-shadow: 0 4px 10px rgba(150, 120, 90, 0.1);
-      flex-grow: 1;
-    }
-
-    .form-container h2 {
-      text-align: center;
-      color: #4b3621;
-      margin-bottom: 25px;
-    }
-
-    label {
-      display: block;
-      margin-bottom: 6px;
-      font-weight: bold;
-      color: #3e2f1c;
-    }
-
-    input[type="text"],
-    input[type="email"],
-    input[type="password"],
-    textarea {
-      width: 100%;
-      padding: 10px;
-      margin-bottom: 20px;
-      border: 1px solid #e2d3c1;
-      border-radius: 5px;
-      background-color: #fff;
-    }
-
-    .form-button {
-      width: 100%;
-      background-color: #3e2f1c;
-      color: #fff;
-      padding: 12px;
-      border: none;
-      border-radius: 5px;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: background-color 0.3s;
-    }
-
-    .form-button:hover {
-      background-color: #5a4330;
-    }
-
-    .form-footer {
-      text-align: center;
-      margin-top: 15px;
-    }
-
-    .form-footer a {
-      color: #4b3621;
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    .form-footer a:hover {
-      text-decoration: underline;
-    }
-
-    .error-messages {
-      background-color: #f8d7da;
-      color: #721c24;
-      border: 1px solid #f5c6cb;
-      padding: 15px;
-      margin-bottom: 20px;
-      border-radius: 6px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 20px;
-      background: #4b3621;
-      color: #fff;
-      font-size: 14px;
-    }
-  </style>
-</head>
-<body>
-
-  <div class="topbar">
-    <a href="#">HUBUNGI KAMI</a>
-    <a href="#">DASAR PRIVASI</a>
-    <a href="#">SOALAN LAZIM</a>
-  </div>
-
-  <header class="main-header">
-    <div class="header-left">
-      <img src="{% static 'images/logo1.jpg' %}" alt="Logo Surau" class="logo">
-      <div class="header-text">
-        <h1>Sistem Pengurusan Qurban</h1>
-        <p>Surau Al-Falah</p>
-      </div>
+{% block content %}
+<div class="container" style="max-width:540px; margin-top:40px; margin-bottom:40px;">
+  <div class="card shadow-sm">
+    <div class="card-header text-center py-4" style="background:var(--primary, #1a5c38);">
+      <h5 class="text-white fw-bold mb-0"><i class="fas fa-user-plus me-2"></i>Daftar Akaun Baru</h5>
+      <small class="text-white-50">Surau Al-Falah &mdash; Pendaftaran Donor</small>
     </div>
-  </header>
-
-  <nav class="main-nav">
-    <a href="{% url 'home' %}">UTAMA</a>
-    <a href="{% url 'login_awam' %}">LOG MASUK</a>
-  </nav>
-
-  <div class="form-container">
-    <h2>Daftar Akaun Baru</h2>
-
-    <form action="{% url 'register_donor' %}" method="post">
-      {% csrf_token %}
-
-      <label for="ic_number">No. Kad Pengenalan</label>
-      <input type="text" id="ic_number" name="ic_number" required>
-
-      <label for="name">Nama Penuh</label>
-      <input type="text" id="name" name="name" required>
-
-      <label for="phone_number">No. Telefon</label>
-      <input type="text" id="phone_number" name="phone_number" required>
-
-      <label for="email">Emel</label>
-      <input type="email" id="email" name="email" required>
-
-      <label for="password1">Katalaluan</label>
-      <input type="password" id="password1" name="password1" required>
-
-      <label for="password2">Sahkan Katalaluan</label>
-      <input type="password" id="password2" name="password2" required>
-
-      <label for="address">Alamat</label>
-      <textarea id="address" name="address" rows="3" required></textarea>
-
-      <button type="submit" class="form-button">Daftar Akaun</button>
-    </form>
-
-    {% if form.errors %}
-      <div class="error-messages">
-        <ul>
+    <div class="card-body p-4">
+      {% if form.errors %}
+      <div class="alert alert-danger">
+        <i class="fas fa-exclamation-circle me-2"></i><strong>Sila betulkan ralat berikut:</strong>
+        <ul class="mb-0 mt-2">
           {% for field in form %}
             {% for error in field.errors %}
               <li><strong>{{ field.label }}:</strong> {{ error }}</li>
@@ -247,16 +24,47 @@
           {% endfor %}
         </ul>
       </div>
-    {% endif %}
+      {% endif %}
 
-    <div class="form-footer">
-      <p>Sudah mempunyai akaun? <a href="{% url 'login_awam' %}">Log Masuk</a></p>
+      <form method="POST" action="{% url 'register_donor' %}">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label for="name" class="form-label">Nama Penuh</label>
+          <input type="text" id="name" name="name" class="form-control" value="{{ form.name.value|default:'' }}" placeholder="Nama penuh anda" required>
+        </div>
+        <div class="mb-3">
+          <label for="ic_number" class="form-label">No. Kad Pengenalan</label>
+          <input type="text" id="ic_number" name="ic_number" class="form-control" value="{{ form.ic_number.value|default:'' }}" placeholder="Contoh: 901231145678" required>
+        </div>
+        <div class="mb-3">
+          <label for="phone_number" class="form-label">No. Telefon</label>
+          <input type="text" id="phone_number" name="phone_number" class="form-control" value="{{ form.phone_number.value|default:'' }}" placeholder="0123456789" required>
+        </div>
+        <div class="mb-3">
+          <label for="email" class="form-label">Emel <span class="text-muted fw-normal">(pilihan)</span></label>
+          <input type="email" id="email" name="email" class="form-control" value="{{ form.email.value|default:'' }}" placeholder="contoh@email.com">
+        </div>
+        <div class="mb-3">
+          <label for="address" class="form-label">Alamat</label>
+          <textarea id="address" name="address" class="form-control" rows="3" placeholder="Alamat penuh anda">{{ form.address.value|default:'' }}</textarea>
+        </div>
+        <div class="mb-3">
+          <label for="password1" class="form-label">Katalaluan</label>
+          <input type="password" id="password1" name="password1" class="form-control" placeholder="Min. 8 aksara" required>
+        </div>
+        <div class="mb-4">
+          <label for="password2" class="form-label">Sahkan Katalaluan</label>
+          <input type="password" id="password2" name="password2" class="form-control" placeholder="Ulang katalaluan" required>
+        </div>
+        <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+          <i class="fas fa-user-plus me-2"></i>Daftar Akaun
+        </button>
+      </form>
+
+      <div class="text-center mt-3">
+        <p class="text-muted small">Sudah mempunyai akaun? <a href="{% url 'login_awam' %}" class="fw-semibold" style="color:var(--primary, #1a5c38);">Log Masuk</a></p>
+      </div>
     </div>
   </div>
-
-  <footer>
-    <p>&copy; 2025 Surau Al-Falah. Semua Hak Terpelihara.</p>
-  </footer>
-
-</body>
-</html>
+</div>
+{% endblock %}

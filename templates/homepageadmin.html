@@ -1,353 +1,220 @@
+{% extends 'base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="ms">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Laman Utama Admin - Pengurusan AJK</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: #fdfaf5;
-      color: #3e2f1c;
-      line-height: 1.6;
-    }
+{% block title %}Dashboard Admin - Sistem Qurban{% endblock %}
 
-    .topbar {
-      background-color: #4b3621;
-      color: #fff;
-      font-size: 14px;
-      padding: 8px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .topbar a {
-      color: #fff;
-      margin-right: 15px;
-    }
-    .topbar a:hover { text-decoration: underline; }
+{% block content %}
+<div class="container-fluid px-4">
 
-    .main-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 40px;
-      background-color: #fff8f0;
-      border-bottom: 2px solid #e6d5c3;
-    }
-    .header-left {
-      display: flex;
-      align-items: center;
-    }
-    .header-left .logo {
-      height: 60px;
-      margin-right: 10px;
-    }
-    .header-left .header-text h1 {
-      font-size: 20px;
-      margin-bottom: 3px;
-    }
-    .header-left .header-text p {
-      font-size: 14px;
-      color: #7b5e3d;
-    }
-
-    .header-right {
-      display: flex;
-      gap: 10px;
-    }
-
-    .button {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 8px 18px;
-      background: linear-gradient(145deg, #5c4125, #3e2f1c);
-      border-radius: 8px;
-      border: none;
-      cursor: pointer;
-      text-decoration: none;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
-      transition: all 0.3s ease;
-    }
-
-    .button .text {
-      color: #fff;
-      font-weight: 600;
-      font-size: 0.95em;
-    }
-
-    .button:hover {
-      background: #fff;
-      outline: 2px solid #3e2f1c;
-    }
-
-    .button:hover .text {
-      color: #3e2f1c;
-    }
-
-    .main-nav {
-      background-color: #4b3621;
-      display: flex;
-      justify-content: center;
-    }
-    .main-nav a {
-      display: inline-block;
-      color: #ffffff;
-      padding: 14px 25px;
-      text-decoration: none;
-      font-size: 16px;
-      font-weight: 500;
-      transition: background-color 0.3s ease;
-    }
-    .main-nav a:hover {
-      background-color: #5c4125;
-    }
-    .main-nav a.active {
-      background-color: #3a2715;
-    }
-
-    .container {
-      padding: 30px 40px;
-    }
-
-    h2 {
-      color: #4b3621;
-      margin-bottom: 20px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      background-color: #fff;
-      box-shadow: 0 2px 5px rgba(150,120,90,0.1);
-      border-radius: 8px;
-      overflow: hidden;
-      margin-bottom: 40px;
-    }
-
-    table th, table td {
-      padding: 12px;
-      border: 1px solid #e2d3c1;
-      text-align: center;
-      vertical-align: middle;
-    }
-
-    table th {
-      background-color: #f5e9da;
-    }
-
-    input[type="text"], input[type="date"], select {
-      padding: 6px;
-      width: 90%;
-      border-radius: 5px;
-      border: 1px solid #ccc;
-      font-size: 1em;
-      margin-top: 5px;
-    }
-
-    .btn {
-      padding: 8px 15px;
-      border: none;
-      border-radius: 5px;
-      cursor: pointer;
-      font-weight: bold;
-      font-size: 0.95em;
-    }
-
-    .btn-assign {
-      background: linear-gradient(135deg, #4CAF50, #388e3c);
-      color: white;
-      padding: 8px 15px;
-      border-radius: 6px;
-      border: none;
-      cursor: pointer;
-      font-weight: 600;
-      transition: 0.3s ease-in-out;
-    }
-
-    .btn-assign:hover {
-      background: #2e7d32;
-      transform: scale(1.03);
-    }
-
-    .btn-delete {
-      background: #e53935;
-      color: white;
-      padding: 8px 15px;
-      border-radius: 6px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.3s ease-in-out;
-    }
-
-    .btn-delete:hover {
-      background: #c62828;
-      transform: scale(1.03);
-    }
-
-    footer {
-      text-align: center;
-      padding: 20px;
-      background: #4b3621;
-      color: #fff;
-      margin-top: 30px;
-    }
-
-    .messages {
-      padding: 10px 0;
-      color: green;
-      font-weight: 600;
-      margin-bottom: 20px;
-    }
-  </style>
-</head>
-<body>
-
-  <div class="topbar">
-    <div class="topbar-left">
-      <a href="#">HUBUNGI KAMI</a>
-      <a href="#">DASAR PRIVASI</a>
-      <a href="#">SOALAN LAZIM</a>
+  <!-- Page Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h4 class="fw-bold mb-0" style="color:var(--primary, #1a5c38);">
+        <i class="fas fa-tachometer-alt me-2"></i>Dashboard Admin
+      </h4>
+      <small class="text-muted">Selamat datang, {{ request.user.name }}</small>
     </div>
+    <a href="{% url 'admin_report' %}" class="btn btn-outline-primary">
+      <i class="fas fa-chart-bar me-1"></i>Lihat Laporan
+    </a>
   </div>
 
-  {% if messages %}
-  <div class="messages">
-    {% for message in messages %}
-      <p>{{ message }}</p>
-    {% endfor %}
-  </div>
-  {% endif %}
-
-  <header class="main-header">
-    <div class="header-left">
-      <img src="{% static 'images/logo1.jpg' %}" alt="Logo Surau" class="logo" />
-      <div class="header-text">
-        <h1>Laman Utama Admin</h1>
-        <p>Pengurusan AJK - Surau Al-Falah</p>
+  <!-- Stat Cards -->
+  <div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+      <div class="card stat-card h-100">
+        <div class="card-body d-flex justify-content-between align-items-center py-4">
+          <div>
+            <div class="text-muted small fw-semibold text-uppercase">Jumlah Tempahan</div>
+            <div class="stat-value">{{ total_bookings }}</div>
+          </div>
+          <i class="fas fa-clipboard-list stat-icon" style="color:var(--primary,#1a5c38);"></i>
+        </div>
       </div>
     </div>
-    <div class="header-right">
-      <a href="{% url 'home' %}" class="button">
-        <span class="text">LOG KELUAR</span>
-      </a>
+    <div class="col-sm-6 col-xl-3">
+      <div class="card stat-card gold h-100">
+        <div class="card-body d-flex justify-content-between align-items-center py-4">
+          <div>
+            <div class="text-muted small fw-semibold text-uppercase">Disahkan</div>
+            <div class="stat-value" style="color:var(--gold,#c9a227);">{{ total_verified }}</div>
+          </div>
+          <i class="fas fa-check-circle stat-icon" style="color:var(--gold,#c9a227);"></i>
+        </div>
+      </div>
     </div>
-  </header>
-
-  <nav class="main-nav">
-    <a href="{% url 'admin_home' %}" class="active">PENGURUSAN</a>
-    <a href="{% url 'admin_report' %}" class="btn btn-primary">LAPORAN</a>
-  </nav>
-
-  <div class="container">
-
-    <h2>Penugasan Tugas kepada AJK</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>Nama AJK</th>
-          <th>Tugas / Slot / Tarikh</th>
-          <th>Tindakan</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for ajk in ajks %}
-        <tr>
-          <form method="POST" action="{% url 'admin_home' %}">
-            {% csrf_token %}
-            <td>
-              {{ ajk.name }}
-              <input type="hidden" name="ajk_id" value="{{ ajk.id }}">
-            </td>
-            <td>
-              <input type="text" name="description" placeholder="Contoh: Tugasan AJK" required>
-              <select name="slot_type" required>
-                {% for slot in slots %}
-                  <option value="{{ slot.animal_type }}">
-                    {{ slot.animal_type|title }} ({{ slot.available }} / {{ slot.total_slots }})
-                  </option>
-                {% endfor %}
-              </select>
-              <input type="date" name="assigned_date" required>
-            </td>
-            <td>
-              <button type="submit" class="btn btn-assign">Hantar</button>
-            </td>
-          </form>
-        </tr>
-        {% empty %}
-        <tr>
-          <td colspan="3">Tiada AJK berdaftar.</td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-
-    <h2>Senarai Tugasan AJK</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>Nama AJK</th>
-          <th>Deskripsi Tugasan</th>
-          <th>Tarikh Tugasan</th>
-          <th>Status</th>
-          <th>Tindakan</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for task in tasks %}
-        <tr>
-          <td>{{ task.ajk.name }}</td>
-          <td>{{ task.description }}</td>
-          <td>{{ task.date|date:"d M Y" }}</td>
-          <td>
-            {% if task.is_completed %}
-              ✅ Disahkan Admin
-            {% elif task.is_submitted %}
-              ⏳ Menunggu Pengesahan
-              <form method="post" action="{% url 'approve_task' task.id %}" style="margin-top: 6px;">
-                {% csrf_token %}
-                <button type="submit" class="btn btn-assign" style="padding: 4px 10px; font-size: 13px;">Sahkan</button>
-              </form>
-            {% else %}
-              ❌ Belum Selesai
-            {% endif %}
-          </td>
-          <td>
-            <div style="display: flex; flex-direction: column; align-items: center; gap: 6px;">
-              <form method="POST" action="{% url 'update_task' %}" style="text-align: center;">
-                {% csrf_token %}
-                <input type="hidden" name="task_id" value="{{ task.id }}">
-                <input type="text" name="description" value="{{ task.description }}" required>
-                <input type="date" name="date" value="{{ task.date|date:'Y-m-d' }}" required>
-                <div style="display: flex; gap: 10px; justify-content: center; margin-top: 6px;">
-                  <button type="submit" class="btn btn-assign">Kemaskini</button>
-              </form>
-              <form method="POST" action="{% url 'delete_task' %}">
-                {% csrf_token %}
-                <input type="hidden" name="task_id" value="{{ task.id }}">
-                <button type="submit" class="btn btn-delete" onclick="return confirm('Padam tugasan ini?')">Padam</button>
-              </form>
-                </div>
-            </div>
-          </td>
-        </tr>
-        {% empty %}
-        <tr>
-          <td colspan="5">Tiada tugasan direkodkan.</td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-
+    <div class="col-sm-6 col-xl-3">
+      <div class="card stat-card info h-100">
+        <div class="card-body d-flex justify-content-between align-items-center py-4">
+          <div>
+            <div class="text-muted small fw-semibold text-uppercase">Menunggu</div>
+            <div class="stat-value" style="color:#0dcaf0;">{{ total_pending }}</div>
+          </div>
+          <i class="fas fa-clock stat-icon" style="color:#0dcaf0;"></i>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+      <div class="card stat-card h-100">
+        <div class="card-body d-flex justify-content-between align-items-center py-4">
+          <div>
+            <div class="text-muted small fw-semibold text-uppercase">Tugasan AJK</div>
+            <div class="stat-value">{{ tasks_completed }}/{{ total_tasks }}</div>
+          </div>
+          <i class="fas fa-tasks stat-icon" style="color:var(--primary,#1a5c38);"></i>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <footer>
-    <p>&copy; 2025 Surau Al-Falah. Semua Hak Terpelihara.</p>
-  </footer>
+  <!-- Task Assignment Form -->
+  <div class="card mb-4">
+    <div class="card-header bg-primary text-white py-3">
+      <h6 class="mb-0 fw-bold"><i class="fas fa-plus-circle me-2"></i>Hantar Tugasan Kepada AJK</h6>
+    </div>
+    <div class="card-body p-4">
+      <form method="POST" action="{% url 'admin_home' %}">
+        {% csrf_token %}
+        <div class="row g-3">
+          <div class="col-md-3">
+            <label class="form-label">Nama AJK</label>
+            <select name="ajk_id" class="form-select" required>
+              <option value="">-- Pilih AJK --</option>
+              {% for ajk in ajks %}
+                <option value="{{ ajk.id }}">{{ ajk.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Deskripsi Tugasan</label>
+            <input type="text" name="description" class="form-control" placeholder="Contoh: Pemantauan slot qurban" required>
+          </div>
+          <div class="col-md-2">
+            <label class="form-label">Jenis Haiwan</label>
+            <select name="slot_type" class="form-select" required>
+              <option value="">-- Pilih --</option>
+              {% for slot in slots %}
+                <option value="{{ slot.animal_type }}">{{ slot.animal_type|title }} ({{ slot.available }}/{{ slot.total_slots }})</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-md-2">
+            <label class="form-label">Tarikh</label>
+            <input type="date" name="assigned_date" class="form-control" required>
+          </div>
+          <div class="col-md-1 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary w-100">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
 
-</body>
-</html>
+  <!-- Task List -->
+  <div class="card">
+    <div class="card-header bg-primary text-white py-3 d-flex justify-content-between align-items-center">
+      <h6 class="mb-0 fw-bold"><i class="fas fa-list-check me-2"></i>Senarai Tugasan AJK</h6>
+      <span class="badge bg-light text-dark">{{ tasks|length }} tugasan</span>
+    </div>
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead>
+            <tr>
+              <th>AJK</th>
+              <th>Deskripsi</th>
+              <th>Jenis</th>
+              <th>Tarikh</th>
+              <th>Status</th>
+              <th class="text-center">Tindakan</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for task in tasks %}
+            <tr>
+              <td class="fw-semibold">{{ task.ajk.name }}</td>
+              <td>{{ task.description }}</td>
+              <td><span class="badge bg-secondary">{{ task.slot.animal_type|title }}</span></td>
+              <td>{{ task.date|date:"d M Y" }}</td>
+              <td>
+                {% if task.is_completed %}
+                  <span class="badge-verified"><i class="fas fa-check me-1"></i>Disahkan</span>
+                {% elif task.is_submitted %}
+                  <span class="badge-pending"><i class="fas fa-clock me-1"></i>Menunggu</span>
+                {% else %}
+                  <span class="badge-rejected"><i class="fas fa-times me-1"></i>Belum Selesai</span>
+                {% endif %}
+              </td>
+              <td>
+                <div class="d-flex gap-1 justify-content-center flex-wrap">
+                  {% if task.is_submitted and not task.is_completed %}
+                  <form method="POST" action="{% url 'approve_task' task.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-success btn-sm" title="Sahkan">
+                      <i class="fas fa-check"></i>
+                    </button>
+                  </form>
+                  {% endif %}
+
+                  <button type="button" class="btn btn-warning btn-sm" title="Kemaskini"
+                    data-bs-toggle="modal" data-bs-target="#editModal{{ task.id }}">
+                    <i class="fas fa-edit"></i>
+                  </button>
+
+                  <form method="POST" action="{% url 'delete_task' %}" onsubmit="return confirm('Padam tugasan ini?')">
+                    {% csrf_token %}
+                    <input type="hidden" name="task_id" value="{{ task.id }}">
+                    <button type="submit" class="btn btn-danger btn-sm" title="Padam">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Edit Modal -->
+            <div class="modal fade" id="editModal{{ task.id }}" tabindex="-1">
+              <div class="modal-dialog">
+                <div class="modal-content">
+                  <div class="modal-header" style="background:var(--primary,#1a5c38);">
+                    <h6 class="modal-title text-white fw-bold"><i class="fas fa-edit me-2"></i>Kemaskini Tugasan</h6>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                  </div>
+                  <form method="POST" action="{% url 'update_task' %}">
+                    {% csrf_token %}
+                    <div class="modal-body">
+                      <input type="hidden" name="task_id" value="{{ task.id }}">
+                      <div class="mb-3">
+                        <label class="form-label">Deskripsi Tugasan</label>
+                        <input type="text" name="description" class="form-control" value="{{ task.description }}" required>
+                      </div>
+                      <div class="mb-3">
+                        <label class="form-label">Tarikh</label>
+                        <input type="date" name="date" class="form-control" value="{{ task.date|date:'Y-m-d' }}" required>
+                      </div>
+                    </div>
+                    <div class="modal-footer">
+                      <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
+                      <button type="submit" class="btn btn-primary btn-sm">Simpan</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+            {% empty %}
+            <tr>
+              <td colspan="6" class="text-center text-muted py-4">
+                <i class="fas fa-inbox fa-2x mb-2 d-block opacity-25"></i>
+                Tiada tugasan direkodkan.
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
