@@ -1,0 +1,333 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pembayaran - Sistem Qurban</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fdfaf5;
+      color: #3e2f1c;
+      line-height: 1.6;
+      width: 100%;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .topbar {
+      background-color: #4b3621;
+      color: #fff;
+      font-size: 14px;
+      padding: 8px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .topbar a {
+      color: #fff;
+      margin-right: 15px;
+    }
+
+    .main-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 40px;
+      background-color: #fff8f0;
+      border-bottom: 2px solid #e6d5c3;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+    }
+
+    .header-left .logo {
+      height: 60px;
+      margin-right: 10px;
+    }
+
+    .header-left .header-text h1 {
+      font-size: 20px;
+      margin-bottom: 3px;
+    }
+
+    .header-left .header-text p {
+      font-size: 14px;
+      color: #7b5e3d;
+    }
+
+    .header-right {
+      display: flex;
+    }
+
+    .button {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px 15px;
+      background-color: #3e2f1c;
+      outline: 3px #3e2f1c solid;
+      outline-offset: -3px;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      transition: 400ms;
+    }
+
+    .button .text {
+      color: white;
+      font-weight: 700;
+      font-size: 1em;
+      transition: 400ms;
+    }
+
+    .button:hover {
+      background-color: transparent;
+    }
+
+    .button:hover .text {
+      color: #3e2f1c;
+    }
+
+    .main-nav {
+      display: flex;
+      justify-content: center;
+      background-color: #4b3621;
+    }
+
+    .main-nav a {
+      color: #fff;
+      padding: 14px 20px;
+      display: inline-block;
+      transition: 0.3s;
+    }
+
+    .main-nav a:hover {
+      background-color: #5a4330;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    .card {
+      background-color: #fffaf3;
+      border: 1px solid #e2d3c1;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(150, 120, 90, 0.1);
+      margin-bottom: 20px;
+    }
+
+    .title {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      color: #4b3621;
+    }
+
+    .steps .step {
+      margin-bottom: 15px;
+    }
+
+    .steps span {
+      font-weight: bold;
+      color: #4b3621;
+    }
+
+    hr {
+      margin: 15px 0;
+      border: 0;
+      border-top: 1px solid #d9c7b4;
+    }
+
+    .promo input {
+      width: 70%;
+      padding: 8px;
+      border: 1px solid #d9c7b4;
+      border-radius: 5px;
+      margin-right: 10px;
+    }
+
+    .promo button {
+      padding: 8px 15px;
+      background-color: #3e2f1c;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .promo button:hover {
+      background-color: #5a4330;
+    }
+
+    .details-grid .row {
+      display: flex;
+      justify-content: space-between;
+      margin: 6px 0;
+    }
+
+    .details-grid .amount {
+      font-weight: bold;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 15px;
+      border-top: 1px solid #d9c7b4;
+    }
+
+    .price {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .checkout-btn {
+      padding: 10px 20px;
+      background-color: #3e2f1c;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .checkout-btn:hover {
+      background-color: #5a4330;
+    }
+
+    .qr-section {
+      text-align: center;
+      margin: 30px 0;
+    }
+
+    .qr-section img {
+      width: 220px;
+      height: auto;
+      border: 1px solid #d9c7b4;
+      border-radius: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #4b3621;
+      color: #fff;
+      margin-top: 30px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-left">
+      <a href="#">HUBUNGI KAMI</a>
+      <a href="#">DASAR PRIVASI</a>
+      <a href="#">SOALAN LAZIM</a>
+    </div>
+  </div>
+
+  <header class="main-header">
+    <div class="header-left">
+      <img src="{% static 'images/logo1.jpg' %}" alt="Logo Surau" class="logo">
+      <div class="header-text">
+        <h1>Sistem Pengurusan Qurban</h1>
+        <p>Surau Al-Falah</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <a href="{% url 'home' %}" class="button">
+        <span class="text">LOG KELUAR</span>
+      </a>
+    </div>
+  </header>
+
+  <nav class="main-nav">
+    <a href="homepage.html">UTAMA</a>
+  </nav>
+
+  <div class="container">
+
+    <!-- QR CODE SECTION -->
+    <div class="qr-section">
+      <h2 class="title">Sila Imbas Kod QR Untuk Pembayaran</h2>
+      <img src="qrme.jpg" alt="Kod QR Pembayaran">
+    </div>
+
+    <!-- CHECKOUT INFO -->
+    <div class="card">
+      <label class="title">MAKLUMAT PEMBAYARAN</label>
+      <div class="steps">
+        <div class="step">
+          <div>
+            <span>ALAMAT</span>
+            <p>No. 12, Jalan Impian 2, Bandar Baru</p>
+            <p>Selangor, Malaysia</p>
+          </div>
+          <hr>
+          <div>
+            <span>CARA PEMBAYARAN</span>
+            <p>Online Banking / QR Code</p>
+          </div>
+          <hr>
+          <div class="payments">
+            <span>MAKLUMAT BAYARAN</span>
+            <div class="details-grid">
+              <div class="row">
+                <span>Jumlah:</span><span class="amount">RM560.00</span>
+              </div>
+              <div class="row">
+                <span>Yuran Pemprosesan:</span><span class="amount">RM10.00</span>
+              </div>
+              <div class="row">
+                <span>Cukai:</span><span class="amount">RM5.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer">
+        <label class="price">Jumlah Bayaran: RM575.00</label>
+        <button class="checkout-btn">Sahkan Bayaran</button>
+      </div>
+    </div>
+
+    <!-- MUAT NAIK BUKTI BAYARAN -->
+    <div class="card">
+      <label class="title">Muat Naik Bukti Pembayaran</label>
+      <form action="/upload" method="post" enctype="multipart/form-data">
+        <p>Sila lampirkan gambar bukti bayaran (resit / screenshot):</p>
+        <input type="file" name="bukti_bayaran" accept="image/*" required>
+        <br><br>
+        <button type="submit" class="checkout-btn">Hantar Bukti</button>
+      </form>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Surau Al-Falah. Semua Hak Terpelihara.</p>
+  </footer>
+
+</body>
+</html>

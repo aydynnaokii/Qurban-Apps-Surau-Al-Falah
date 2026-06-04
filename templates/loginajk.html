@@ -1,0 +1,235 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log Masuk AJK - Sistem Qurban</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fdfaf5;
+      color: #3e2f1c;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .topbar {
+      background-color: #4b3621;
+      color: #fff;
+      font-size: 14px;
+      padding: 8px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .topbar a {
+      color: #fff;
+      margin-right: 15px;
+    }
+
+    .topbar a:hover {
+      text-decoration: underline;
+    }
+
+    .main-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background-color: #fff8f0;
+      border-bottom: 2px solid #e6d5c3;
+      width: 100%;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+    }
+
+    .header-left .logo {
+      height: 60px;
+      margin-right: 10px;
+    }
+
+    .header-left .header-text h1 {
+      font-size: 20px;
+      margin-bottom: 3px;
+    }
+
+    .header-left .header-text p {
+      font-size: 14px;
+      color: #7b5e3d;
+    }
+
+    .main-nav {
+      display: flex;
+      justify-content: center;
+      background-color: #4b3621;
+      width: 100%;
+    }
+
+    .main-nav a {
+      color: #fff;
+      padding: 14px 20px;
+      display: inline-block;
+      transition: 0.3s;
+    }
+
+    .main-nav a:hover {
+      background-color: #5a4330;
+    }
+
+    .page-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .form-container {
+      max-width: 400px;
+      margin: 0 auto;
+      background-color: #fffaf3;
+      border: 1px solid #e2d3c1;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(150, 120, 90, 0.1);
+    }
+
+    .form-container h2 {
+      text-align: center;
+      color: #4b3621;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      color: #3e2f1c;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 20px;
+      border: 1px solid #e2d3c1;
+      border-radius: 5px;
+      background-color: #fff;
+    }
+
+    .form-button {
+      width: 100%;
+      background-color: #3e2f1c;
+      color: #fff;
+      padding: 12px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .form-button:hover {
+      background-color: #5a4330;
+    }
+
+    .form-footer {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .form-footer a {
+      color: #4b3621;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .form-footer a:hover {
+      text-decoration: underline;
+    }
+
+    .error-message {
+      color: red;
+      text-align: center;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #4b3621;
+      color: #fff;
+      margin-top: 50px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-left">
+      <a href="#">HUBUNGI KAMI</a>
+      <a href="#">DASAR PRIVASI</a>
+      <a href="#">SOALAN LAZIM</a>
+    </div>
+  </div>
+
+  <header class="main-header">
+    <div class="header-left">
+      <img src="{% static 'images/logo1.jpg' %}" alt="Logo Surau" class="logo">
+      <div class="header-text">
+        <h1>Sistem Pengurusan Qurban</h1>
+        <p>Surau Al-Falah</p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="main-nav">
+    <a href="{% url 'home' %}">UTAMA</a>
+    <a href="{% url 'admin_pilih' %}">PILIH LOG MASUK</a>
+  </nav>
+
+  <main class="page-wrapper">
+    <div class="form-container">
+      <h2>Log Masuk Ahli Jawatankuasa</h2>
+
+      {% if error %}
+        <div class="error-message">{{ error }}</div>
+      {% endif %}
+
+      <form method="POST">
+        {% csrf_token %}
+        <label for="phone">No. Telefon</label>
+        <input type="text" id="phone" name="phone" required>
+
+        <label for="password">Katalaluan</label>
+        <input type="password" id="password" name="password" required>
+
+        <button type="submit" class="form-button">Log Masuk</button>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Surau Al-Falah. Semua Hak Terpelihara.</p>
+  </footer>
+
+</body>
+</html>

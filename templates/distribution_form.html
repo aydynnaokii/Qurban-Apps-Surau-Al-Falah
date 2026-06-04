@@ -1,0 +1,107 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengiraan Pengagihan Daging</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fdfaf5;
+      color: #3e2f1c;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 50px auto;
+      background: #fffaf3;
+      padding: 30px;
+      border-radius: 10px;
+      border: 1px solid #e2d3c1;
+      box-shadow: 0 2px 5px rgba(150,120,90,0.1);
+    }
+
+    h2 {
+      font-size: 26px;
+      margin-bottom: 25px;
+      color: #4b3621;
+      border-bottom: 3px solid #e6d5c3;
+      padding-bottom: 6px;
+    }
+
+    form label {
+      font-weight: 600;
+      display: block;
+      margin-top: 20px;
+      color: #3e2f1c;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      margin-top: 8px;
+      font-size: 15px;
+      transition: border-color 0.3s ease;
+    }
+
+    input[type="number"]:focus {
+      border-color: #3e2f1c;
+      outline: none;
+      box-shadow: 0 0 4px #3e2f1c;
+    }
+
+    button {
+      margin-top: 30px;
+      background-color: #3e2f1c;
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #5a4330;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 30px;
+      text-decoration: none;
+      color: #4b3621;
+      font-weight: 600;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+      color: #2f1f10;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Pengiraan Pengagihan Daging untuk {{ booking.donor.name }}</h2>
+    
+    <form method="POST">
+      {% csrf_token %}
+      <label for="id_total_weight">Jumlah Berat Keseluruhan Daging (kg)</label>
+      {{ form.total_weight }}
+      
+      <button type="submit">Kira Agihan</button>
+    </form>
+
+    <a href="{% url 'ajk_home' %}" class="back-link">← Kembali ke Dashboard AJK</a>
+  </div>
+
+</body>
+</html>

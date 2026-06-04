@@ -1,0 +1,81 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Laporan Admin - Surau Al-Falah</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #fdfaf5; color: #3e2f1c; padding: 40px; }
+    h1 { margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 40px; background: #fff; }
+    th, td { border: 1px solid #ddd; padding: 12px; text-align: center; }
+    th { background: #f5e9da; }
+    .back { text-decoration: none; background: #3e2f1c; color: #fff; padding: 8px 15px; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <h1>Laporan Keseluruhan</h1>
+
+  <h2>Ringkasan Slot</h2>
+  <table>
+    <tr>
+      <th>Jenis Haiwan</th>
+      <th>Slot Tersedia</th>
+      <th>Slot Terisi</th>
+    </tr>
+    <tr>
+      <td>Lembu</td>
+      <td>{{ lembu.total_slots }}</td>
+      <td>{{ lembu.filled_slots }}</td>
+    </tr>
+    <tr>
+      <td>Kambing</td>
+      <td>{{ kambing.total_slots }}</td>
+      <td>{{ kambing.filled_slots }}</td>
+    </tr>
+  </table>
+
+  <h2>Ringkasan Kewangan</h2>
+  <table>
+    <tr>
+      <th>Status</th>
+      <th>Jumlah (RM)</th>
+    </tr>
+    <tr>
+      <td>Disahkan</td>
+      <td>{{ total_verified }}</td>
+    </tr>
+    <tr>
+      <td>Menunggu</td>
+      <td>{{ total_pending }}</td>
+    </tr>
+    <tr>
+      <td>Ditolak</td>
+      <td>{{ total_rejected }}</td>
+    </tr>
+  </table>
+
+  <h2>Ringkasan Tempahan</h2>
+  <table>
+    <tr>
+      <th>Jenis Tempahan</th>
+      <th>Jumlah</th>
+    </tr>
+    <tr>
+      <td>Keseluruhan</td>
+      <td>{{ total_bookings }}</td>
+    </tr>
+    <tr>
+      <td>Lembu</td>
+      <td>{{ total_lembu_booking }}</td>
+    </tr>
+    <tr>
+      <td>Kambing</td>
+      <td>{{ total_kambing_booking }}</td>
+    </tr>
+  </table>
+
+  <a href="{% url 'admin_home' %}" class="back">← Kembali ke Dashboard</a>
+</body>
+</html>

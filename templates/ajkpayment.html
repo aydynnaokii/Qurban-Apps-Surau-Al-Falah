@@ -1,0 +1,190 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pengesahan Pembayaran - AJK Qurban</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fdfaf5;
+      color: #3e2f1c;
+      line-height: 1.6;
+    }
+    .wrapper {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      background-color: #4b3621;
+      color: #fff;
+      font-size: 14px;
+      padding: 8px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .topbar a { color: #fff; margin-right: 15px; }
+    .topbar a:hover { text-decoration: underline; }
+    .main-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 40px;
+      background-color: #fff8f0;
+      border-bottom: 2px solid #e6d5c3;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+    }
+    .header-left .logo {
+      height: 60px;
+      margin-right: 10px;
+    }
+    .header-text h1 {
+      font-size: 20px;
+      margin-bottom: 3px;
+    }
+    .header-text p {
+      font-size: 14px;
+      color: #7b5e3d;
+    }
+    .main-nav {
+      background-color: #4b3621;
+      display: flex;
+      justify-content: center;
+    }
+    .main-nav a {
+      display: inline-block;
+      color: #ffffff;
+      padding: 14px 25px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 500;
+      transition: background-color 0.3s ease;
+    }
+    .main-nav a:hover,
+    .main-nav a.active {
+      background-color: #3a2715;
+    }
+    .container {
+      padding: 30px 40px;
+      flex: 1;
+    }
+    h2 { color: #4b3621; margin-bottom: 20px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+      background-color: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 5px rgba(150,120,90,0.1);
+    }
+    table th, table td {
+      padding: 12px;
+      border: 1px solid #e2d3c1;
+    }
+    table th {
+      background-color: #f5e9da;
+    }
+    .btn {
+      font-size: 14px;
+      padding: 6px 10px;
+      margin: 2px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .btn-view { background-color: #2196F3; color: white; }
+    .btn-success { background-color: #4CAF50; color: white; }
+    .btn-fail    { background-color: #f44336; color: white; }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #4b3621;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+
+    <div class="topbar">
+      <div class="topbar-left">
+        <a href="#">HUBUNGI KAMI</a>
+        <a href="#">DASAR PRIVASI</a>
+        <a href="#">SOALAN LAZIM</a>
+      </div>
+    </div>
+
+    <header class="main-header">
+      <div class="header-left">
+        <img src="{% static 'images/logo1.jpg' %}" alt="Logo Surau" class="logo">
+        <div class="header-text">
+          <h1>Pengesahan Pembayaran</h1>
+          <p>AJK Qurban - Surau Al-Falah</p>
+        </div>
+      </div>
+    </header>
+
+    <nav class="main-nav">
+      <a href="{% url 'ajk_home' %}">LAMAN UTAMA AJK</a>
+      <a href="{% url 'ajk_pembayaran' %}" class="active">PEMBAYARAN</a>
+    </nav>
+
+    <div class="container">
+      <h2>Senarai Pembayaran Peserta</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Nama Peserta</th>
+            <th>No. Telefon</th>
+            <th>Pakej</th>
+            <th>Jumlah (RM)</th>
+            <th>Bukti Pembayaran</th>
+            <th>Tindakan</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for booking in bookings %}
+          <tr>
+            <td>{{ booking.donor.name }}</td>
+            <td>{{ booking.donor.phone_number }}</td>
+            <td>{{ booking.slot.get_animal_type_display }}{% if booking.quantity %} x{{ booking.quantity }}{% endif %}</td>
+            <td>{{ booking.amount_paid }}</td>
+            <td>
+              <a href="{{ booking.payment_proof.url }}" target="_blank" class="btn btn-view">Lihat Gambar</a>
+            </td>
+            <td>
+              <form method="post" action="{% url 'sahkan_pembayaran' booking.id %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-success">Sahkan</button>
+              </form>
+              <form method="post" action="{% url 'tolak_pembayaran' booking.id %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-fail">Tolak</button>
+              </form>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="6">Tiada transaksi untuk disahkan.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <footer>
+      <p>&copy; 2025 Surau Al-Falah. Semua Hak Terpelihara.</p>
+    </footer>
+    
+  </div>
+</body>
+</html>

@@ -1,0 +1,318 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Penyertaan Qurban - Sistem Qurban</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fdfaf5;
+      color: #3e2f1c;
+      line-height: 1.6;
+      width: 100%;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .topbar {
+      background-color: #4b3621;
+      color: #fff;
+      font-size: 14px;
+      padding: 8px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .topbar a {
+      color: #fff;
+      margin-right: 15px;
+    }
+
+    .topbar a:hover {
+      text-decoration: underline;
+    }
+
+    .main-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 40px;
+      background-color: #fff8f0;
+      border-bottom: 2px solid #e6d5c3;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+    }
+
+    .header-left .logo {
+      height: 60px;
+      margin-right: 10px;
+    }
+
+    .header-left .header-text h1 {
+      font-size: 20px;
+      margin-bottom: 3px;
+    }
+
+    .header-left .header-text p {
+      font-size: 14px;
+      color: #7b5e3d;
+    }
+
+    .main-nav {
+      display: flex;
+      justify-content: center;
+      background-color: #4b3621;
+    }
+
+    .main-nav a {
+      color: #fff;
+      padding: 14px 20px;
+      display: inline-block;
+      transition: 0.3s;
+    }
+
+    .main-nav a:hover {
+      background-color: #5a4330;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    .section-title {
+      color: #4b3621;
+      margin-bottom: 15px;
+      font-size: 22px;
+    }
+
+    .form-section {
+      background-color: #fffaf3;
+      border: 1px solid #e2d3c1;
+      border-radius: 10px;
+      padding: 25px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 10px rgba(150, 120, 90, 0.1);
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #e2d3c1;
+      border-radius: 5px;
+    }
+
+    .form-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .total-box {
+      font-weight: bold;
+      font-size: 18px;
+      color: #4b3621;
+      text-align: right;
+    }
+
+    .form-button {
+      background-color: #3e2f1c;
+      color: #fff;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .form-button:hover {
+      background-color: #5a4330;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #4b3621;
+      color: #fff;
+      margin-top: 30px;
+      width: 100%;
+    }
+
+    .receipt-upload {
+      display: flex;
+      align-items: flex-start;
+      gap: 30px;
+      margin-top: 25px;
+    }
+
+    .receipt-upload img {
+      max-width: 150px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    #previewImage {
+      display: none;
+      margin-top: 10px;
+      max-height: 150px;
+      border: 1px solid #aaa;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-left">
+      <a href="#">HUBUNGI KAMI</a>
+      <a href="#">DASAR PRIVASI</a>
+      <a href="#">SOALAN LAZIM</a>
+    </div>
+  </div>
+
+  <header class="main-header">
+    <div class="header-left">
+      <img src="{% static 'images/logo1.jpg' %}" alt="Logo Surau" class="logo">
+      <div class="header-text">
+        <h1>Sistem Pengurusan Qurban</h1>
+        <p>Surau Al-Falah</p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="main-nav">
+    <a href="homepageajk.html">UTAMA</a>
+    <a href="#">INFO QURBAN</a>
+  </nav>
+
+  <div class="container">
+
+    <!-- FORM SECTION -->
+    <div class="form-section">
+      <h2 class="section-title">Borang Penyertaan Qurban</h2>
+      <form enctype="multipart/form-data">
+        <label for="name">Nama Penuh</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="ic">No. Kad Pengenalan</label>
+        <input type="text" id="ic" name="ic" required>
+
+        <label for="phone">No. Telefon</label>
+        <input type="text" id="phone" name="phone" required>
+
+        <label for="animal">Jenis Haiwan</label>
+        <select id="animal" name="animal" required>
+          <option value="">-- Pilih Haiwan --</option>
+          <option value="lembu">Lembu</option>
+          <option value="kambing">Kambing</option>
+        </select>
+
+        <label for="jumlah">Bilangan Bahagian / Ekor</label>
+        <input type="number" id="jumlah" name="jumlah" min="1" required>
+
+        <div class="form-bottom">
+          <div class="total-box">
+            Jumlah Bayaran: RM <span id="totalBayaran">0.00</span>
+          </div>
+        </div>
+
+        <!-- RECEIPT UPLOAD SECTION -->
+        <div class="receipt-upload">
+          <div style="flex: 1;">
+            <label for="resit">Muat Naik Resit Pembayaran</label>
+            <input type="file" id="resit" name="resit" accept="image/*" onchange="previewResit()" required>
+            <img id="previewImage" src="#" alt="Preview Resit" />
+          </div>
+          <div>
+            <label>Contoh QR:</label>
+            <img src="qrme.jpg" alt="Contoh QR" />
+          </div>
+        </div>
+      </form>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Surau Al-Falah. Semua Hak Terpelihara.</p>
+  </footer>
+
+  <script>
+    const harga = {
+      lembu: 5600 / 7,
+      kambing: 850
+    };
+
+    const animalSelect = document.getElementById("animal");
+    const jumlahInput = document.getElementById("jumlah");
+    const totalDisplay = document.getElementById("totalBayaran");
+
+    function kiraJumlah() {
+      const haiwan = animalSelect.value;
+      let jumlah = parseInt(jumlahInput.value) || 0;
+
+      if (haiwan === "lembu") {
+        jumlahInput.disabled = false;
+        jumlahInput.max = 7;
+        if (jumlah > 7) jumlah = 7;
+      } else if (haiwan === "kambing") {
+        jumlah = 1;
+        jumlahInput.value = 1;
+        jumlahInput.disabled = true;
+      } else {
+        jumlah = 0;
+        jumlahInput.disabled = true;
+      }
+
+      const jumlahBayaran = harga[haiwan] ? harga[haiwan] * jumlah : 0;
+      totalDisplay.textContent = jumlahBayaran.toFixed(2);
+    }
+
+    animalSelect.addEventListener("change", kiraJumlah);
+    jumlahInput.addEventListener("input", kiraJumlah);
+
+    function previewResit() {
+      const file = document.getElementById("resit").files[0];
+      const preview = document.getElementById("previewImage");
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          preview.src = e.target.result;
+          preview.style.display = "block";
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+  </script>
+
+</body>
+</html>

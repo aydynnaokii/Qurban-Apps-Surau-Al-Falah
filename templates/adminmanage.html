@@ -1,0 +1,268 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Laman Admin - Pengurusan Penderma Qurban</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fdfaf5;
+      color: #3e2f1c;
+      line-height: 1.6;
+    }
+
+    .topbar {
+      background-color: #4b3621;
+      color: #fff;
+      font-size: 14px;
+      padding: 8px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .topbar a {
+      color: #fff;
+      margin-right: 15px;
+    }
+
+    .main-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 40px;
+      background-color: #fff8f0;
+      border-bottom: 2px solid #e6d5c3;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+    }
+    .header-left .logo {
+      height: 60px;
+      margin-right: 10px;
+    }
+    .header-left .header-text h1 {
+      font-size: 20px;
+      margin-bottom: 3px;
+    }
+    .header-left .header-text p {
+      font-size: 14px;
+      color: #7b5e3d;
+    }
+
+    .main-nav {
+      background-color: #4b3621;
+      display: flex;
+      justify-content: center;
+    }
+    .main-nav a {
+      display: inline-block;
+      color: #ffffff;
+      padding: 14px 25px;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 500;
+    }
+    .main-nav a:hover {
+      background-color: #5c4125;
+    }
+    .main-nav a.active {
+      background-color: #3a2715;
+    }
+
+    .container {
+      padding: 30px 40px;
+    }
+
+    h2 {
+      color: #4b3621;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #fff;
+      box-shadow: 0 2px 5px rgba(150,120,90,0.1);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 12px;
+      border: 1px solid #e2d3c1;
+      text-align: center;
+    }
+
+    th {
+      background-color: #f5e9da;
+    }
+
+    input[type="text"], select {
+      padding: 6px;
+      width: 90%;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .btn {
+      padding: 6px 12px;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-add {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    .btn-update {
+      background-color: #ff9800;
+      color: white;
+    }
+
+    .btn-delete {
+      background-color: #f44336;
+      color: white;
+    }
+
+    .form-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #4b3621;
+      color: #fff;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-left">
+      <a href="#">HUBUNGI KAMI</a>
+      <a href="#">DASAR PRIVASI</a>
+      <a href="#">SOALAN LAZIM</a>
+    </div>
+  </div>
+
+  <header class="main-header">
+    <div class="header-left">
+      <img src="{% static 'images/logo1.jpg' %}" alt="Logo Surau" class="logo">
+      <div class="header-text">
+        <h1>Laman Admin</h1>
+        <p>Pengurusan Penderma Qurban - Surau Al-Falah</p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="main-nav">
+    <a href="homepageadmin.html">LAMAN UTAMA ADMIN</a>
+    <a href="#" class="active">PENGURUSAN PENDERMA</a>
+    <a href="adminlaporan.html">LAPORAN</a>  
+  </nav>
+
+  <div class="container">
+    <h2>Tambah / Kemaskini Penderma Qurban</h2>
+    <div class="form-row">
+      <input type="text" id="nama" placeholder="Nama Penuh">
+      <input type="text" id="ic" placeholder="No. Kad Pengenalan">
+      <input type="text" id="telefon" placeholder="No. Telefon">
+      <select id="pakej">
+        <option value="">Pilih Pakej</option>
+        <option value="Kambing">Kambing</option>
+        <option value="Lembu (1 Bahagian)">Lembu (1 Bahagian)</option>
+        <option value="Lembu (1 Ekor)">Lembu (1 Ekor)</option>
+      </select>
+      <button class="btn btn-add" onclick="addDonor()">Tambah</button>
+    </div>
+
+    <table id="donorTable">
+      <thead>
+        <tr>
+          <th>Nama</th>
+          <th>No. IC</th>
+          <th>No. Telefon</th>
+          <th>Pakej</th>
+          <th>Tindakan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Donors will be inserted here -->
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Surau Al-Falah. Semua Hak Terpelihara.</p>
+  </footer>
+
+  <script>
+    let editingRow = null;
+
+    function addDonor() {
+      const nama = document.getElementById("nama").value;
+      const ic = document.getElementById("ic").value;
+      const telefon = document.getElementById("telefon").value;
+      const pakej = document.getElementById("pakej").value;
+
+      if (!nama || !ic || !telefon || !pakej) {
+        alert("Sila isi semua ruangan.");
+        return;
+      }
+
+      const table = document.getElementById("donorTable").getElementsByTagName("tbody")[0];
+
+      if (editingRow) {
+        editingRow.cells[0].innerText = nama;
+        editingRow.cells[1].innerText = ic;
+        editingRow.cells[2].innerText = telefon;
+        editingRow.cells[3].innerText = pakej;
+        editingRow = null;
+      } else {
+        const newRow = table.insertRow();
+        newRow.innerHTML = `
+          <td>${nama}</td>
+          <td>${ic}</td>
+          <td>${telefon}</td>
+          <td>${pakej}</td>
+          <td>
+            <button class="btn btn-update" onclick="editDonor(this)">Kemaskini</button>
+            <button class="btn btn-delete" onclick="deleteDonor(this)">Padam</button>
+          </td>
+        `;
+      }
+
+      document.getElementById("nama").value = "";
+      document.getElementById("ic").value = "";
+      document.getElementById("telefon").value = "";
+      document.getElementById("pakej").value = "";
+    }
+
+    function editDonor(btn) {
+      const row = btn.parentNode.parentNode;
+      editingRow = row;
+      document.getElementById("nama").value = row.cells[0].innerText;
+      document.getElementById("ic").value = row.cells[1].innerText;
+      document.getElementById("telefon").value = row.cells[2].innerText;
+      document.getElementById("pakej").value = row.cells[3].innerText;
+    }
+
+    function deleteDonor(btn) {
+      const row = btn.parentNode.parentNode;
+      row.remove();
+    }
+  </script>
+</body>
+</html>

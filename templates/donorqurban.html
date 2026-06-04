@@ -1,0 +1,276 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Borang Penyertaan Qurban - Sistem Qurban</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fdfaf5;
+      color: #3e2f1c;
+      line-height: 1.6; width: 100%;
+    }
+    a { text-decoration: none; color: inherit; }
+    .topbar {
+      background-color: #4b3621; color: #fff; font-size: 14px;
+      padding: 8px 20px; display: flex; justify-content: space-between; align-items: center; width: 100%;
+    }
+    .topbar a { color: #fff; margin-right: 15px; }
+    .topbar a:hover { text-decoration: underline; }
+    .main-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 40px; background-color: #fff8f0;
+      border-bottom: 2px solid #e6d5c3;
+    }
+    .header-left { display: flex; align-items: center; }
+    .header-left .logo { height: 60px; margin-right: 10px; }
+    .header-left .header-text h1 { font-size: 20px; margin-bottom: 3px; }
+    .header-left .header-text p { font-size: 14px; color: #7b5e3d; }
+    .main-nav { display: flex; justify-content: center; background-color: #4b3621; }
+    .main-nav a {
+      color: #fff; padding: 14px 20px; display: inline-block; transition: 0.3s;
+    }
+    .main-nav a:hover { background-color: #5a4330; }
+    .container { max-width: 1000px; margin: 30px auto; padding: 20px; }
+    .section-title { color: #4b3621; margin-bottom: 15px; font-size: 22px; }
+    .form-section {
+      background-color: #fffaf3; border: 1px solid #e2d3c1; border-radius: 10px;
+      padding: 25px; margin-bottom: 30px; box-shadow: 0 4px 10px rgba(150, 120, 90, 0.1);
+    }
+    label { display: block; margin-top: 10px; margin-bottom: 5px; font-weight: bold; }
+    input, select {
+      width: 100%; padding: 10px; margin-bottom: 15px;
+      border: 1px solid #e2d3c1; border-radius: 5px;
+    }
+    input[readonly] {
+      background-color: #e9e2d5;
+      cursor: not-allowed;
+    }
+    .total-box {
+      font-weight: bold; font-size: 18px; color: #4b3621; text-align: right; margin-top: 10px;
+    }
+    .form-button {
+      background-color: #3e2f1c; color: #fff; padding: 12px 20px;
+      border: none; border-radius: 5px; font-size: 16px; font-weight: bold;
+      cursor: pointer; transition: 0.3s;
+    }
+    .form-button:hover { background-color: #5a4330; }
+    #previewImage {
+      display: none; margin-top: 10px; max-height: 150px;
+      border: 1px solid #aaa; border-radius: 8px;
+    }
+    .errorlist {
+      color: red;
+      margin-bottom: 10px;
+      list-style-type: none;
+    }
+    .qr-table {
+      margin-top: 30px;
+      width: 100%;
+      text-align: center;
+    }
+    .qr-table img {
+      max-width: 200px;
+      border-radius: 10px;
+      border: 2px solid #e2d3c1;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    .qr-table p {
+      margin-top: 8px;
+      color: #5a4330;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-left">
+      <a href="#">HUBUNGI KAMI</a>
+      <a href="#">DASAR PRIVASI</a>
+      <a href="#">SOALAN LAZIM</a>
+    </div>
+  </div>
+
+  <header class="main-header">
+    <div class="header-left">
+      <img src="{% static 'images/logo1.jpg' %}" alt="Logo Surau" class="logo" />
+      <div class="header-text">
+        <h1>Sistem Pengurusan Qurban</h1>
+        <p>Surau Al-Falah</p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="main-nav">
+    <a href="{% url 'donor_home' %}">UTAMA</a>
+    <a href="{% url 'sejarah_pembelian' %}">SEJARAH PEMBELIAN</a>
+  </nav>
+
+  <div class="container">
+    <div class="form-section">
+      <h2 class="section-title">Borang Penyertaan Qurban</h2>
+
+      <form method="POST" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+          <ul class="errorlist">
+            {% for error in form.non_field_errors %}
+              <li>{{ error }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+
+        <label for="id_animal_type">Jenis Haiwan</label>
+        <select id="id_animal_type" name="animal_type" required>
+          <option value="" disabled selected>Sila pilih</option>
+          {% if lembu %}
+          <option
+            value="lembu"
+            data-price="{{ lembu.price_per_slot }}"
+            data-available="{{ lembu_available }}"
+            {% if form.data.animal_type == 'lembu' %}selected{% endif %}
+          >
+            Lembu ({{ lembu_available }} slot tersedia)
+          </option>
+          {% endif %}
+          {% if kambing %}
+          <option
+            value="kambing"
+            data-price="{{ kambing.price_per_slot }}"
+            data-available="{{ kambing_available }}"
+            {% if form.data.animal_type == 'kambing' %}selected{% endif %}
+          >
+            Kambing ({{ kambing_available }} slot tersedia)
+          </option>
+          {% endif %}
+        </select>
+        {% if form.errors.animal_type %}
+          <ul class="errorlist">
+            {% for error in form.errors.animal_type %}
+              <li>{{ error }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+
+        <label for="id_quantity">Kuantiti</label>
+        <input type="number" id="id_quantity" name="quantity" min="1" max="1" value="{{ form.data.quantity|default:'1' }}" required />
+        {% if form.errors.quantity %}
+          <ul class="errorlist">
+            {% for error in form.errors.quantity %}
+              <li>{{ error }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+
+        <label for="id_amount_paid">Jumlah Bayaran (RM)</label>
+        <input type="text" id="id_amount_paid" name="amount_paid" readonly value="{{ form.data.amount_paid|default:'0.00' }}" required />
+        {% if form.errors.amount_paid %}
+          <ul class="errorlist">
+            {% for error in form.errors.amount_paid %}
+              <li>{{ error }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+
+        <label for="id_payment_proof">Bukti Pembayaran</label>
+        {{ form.payment_proof }}
+        {% if form.errors.payment_proof %}
+          <ul class="errorlist">
+            {% for error in form.errors.payment_proof %}
+              <li>{{ error }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+
+        <div class="total-box">
+          Jumlah Bayaran Semasa: RM <span id="calculatedAmount">0.00</span>
+        </div>
+
+        <button type="submit" class="form-button">Hantar Permohonan</button>
+      </form>
+
+      <img id="previewImage" src="#" alt="Preview Resit" />
+
+      <div class="qr-table">
+        <img src="{% static 'images/qrme.jpg' %}" alt="Kod QR Bayaran" />
+        <p>Sila imbas kod QR di atas untuk membuat bayaran Qurban anda.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p style="text-align: center; margin: 20px 0;">&copy; 2025 Surau Al-Falah. Semua Hak Terpelihara.</p>
+  </footer>
+
+  <script>
+    const animalSelect = document.getElementById('id_animal_type');
+    const quantityInput = document.getElementById('id_quantity');
+    const amountInput = document.getElementById('id_amount_paid');
+    const calculatedAmount = document.getElementById('calculatedAmount');
+
+    function updateMaxAndPrice() {
+      const selectedOption = animalSelect.options[animalSelect.selectedIndex];
+      if (!selectedOption || !selectedOption.value) {
+        quantityInput.max = 1;
+        amountInput.value = '0.00';
+        calculatedAmount.textContent = '0.00';
+        return;
+      }
+      const maxAvailable = parseInt(selectedOption.getAttribute('data-available')) || 0;
+      const pricePerSlot = parseFloat(selectedOption.getAttribute('data-price')) || 0;
+
+      if (maxAvailable <= 0) {
+        alert('Slot sudah penuh, maaf.');
+        animalSelect.selectedIndex = 0;
+        quantityInput.max = 1;
+        quantityInput.value = 1;
+        amountInput.value = '0.00';
+        calculatedAmount.textContent = '0.00';
+        return;
+      }
+
+      quantityInput.max = maxAvailable;
+      if (quantityInput.value > maxAvailable) {
+        quantityInput.value = maxAvailable;
+      }
+      if (quantityInput.value < 1) {
+        quantityInput.value = 1;
+      }
+      const quantity = parseInt(quantityInput.value) || 1;
+      const totalPrice = pricePerSlot * quantity;
+
+      amountInput.value = totalPrice.toFixed(2);
+      calculatedAmount.textContent = totalPrice.toFixed(2);
+    }
+
+    animalSelect.addEventListener('change', updateMaxAndPrice);
+    quantityInput.addEventListener('input', updateMaxAndPrice);
+
+    updateMaxAndPrice();
+
+    const proofInput = document.getElementById("id_payment_proof");
+    const previewImage = document.getElementById("previewImage");
+
+    proofInput.addEventListener("change", function() {
+      const file = proofInput.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          previewImage.src = e.target.result;
+          previewImage.style.display = "block";
+        };
+        reader.readAsDataURL(file);
+      } else {
+        previewImage.style.display = "none";
+        previewImage.src = "#";
+      }
+    });
+  </script>
+</body>
+</html>

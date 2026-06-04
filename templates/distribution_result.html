@@ -1,0 +1,93 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hasil Pengagihan Daging</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fdfaf5;
+      color: #3e2f1c;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 50px auto;
+      background: #fffaf3;
+      padding: 30px;
+      border-radius: 10px;
+      border: 1px solid #e2d3c1;
+      box-shadow: 0 2px 5px rgba(150,120,90,0.1);
+    }
+
+    h2 {
+      font-size: 26px;
+      margin-bottom: 25px;
+      color: #4b3621;
+      border-bottom: 3px solid #e6d5c3;
+      padding-bottom: 6px;
+    }
+
+    p {
+      font-size: 17px;
+      margin-bottom: 20px;
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    li {
+      font-size: 16px;
+      margin-bottom: 10px;
+      background: #fdf3e6;
+      padding: 10px 15px;
+      border-radius: 6px;
+      border: 1px solid #e2d3c1;
+    }
+
+    li strong {
+      color: #3e2f1c;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 30px;
+      text-decoration: none;
+      color: #4b3621;
+      font-weight: 600;
+      padding: 10px 20px;
+      border: 2px solid #4b3621;
+      border-radius: 7px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .back-link:hover {
+      background-color: #4b3621;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Hasil Pengagihan Daging untuk {{ booking.donor.name }}</h2>
+
+    <p><strong>Jumlah Berat:</strong> {{ total_weight }} kg</p>
+    <ul>
+      <li><strong>Bahagian Asnaf (Fakir/Miskin):</strong> {{ poor_share }} kg</li>
+      <li><strong>Bahagian Peserta:</strong> {{ participant_share }} kg</li>
+      <li><strong>Bahagian AJK:</strong> {{ committee_share }} kg</li>
+    </ul>
+
+    <a href="{% url 'ajk_home' %}" class="back-link">← Kembali ke Homepage AJK</a>
+  </div>
+
+</body>
+</html>
